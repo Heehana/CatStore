@@ -1,0 +1,240 @@
+@charset "UTF-8";
+        /* 全局样式 */
+        * {
+            padding: 0;
+            margin: 0;
+            list-style: none;
+            text-decoration: none;
+            box-sizing: border-box;
+        }
+        
+        /* 字体定义 */
+        @font-face {
+            font-family: 'catstore';
+            src: url(./font/MedulaOne-Regular.ttf);
+        }
+        
+        @font-face {
+            font-family: 'Simonetta';
+            src: url(./font/Simonetta-Black.ttf);
+        }
+        
+        /* 主体布局 */
+        html{
+        	height: 100%;
+    		overflow: hidden;
+    		margin: 0;
+    		padding: 0;
+        }
+        body {
+            background-color: #E8D231;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            /*height: 100vh;*/
+            height: 100%;
+    		overflow: hidden;
+    		margin: 0;
+    		padding: 0;
+        }
+        
+        .shell { /*box布局*/
+            position: relative;
+            width: 1433px;
+            height: 780px;
+            background: #F5DD2B;
+            box-shadow: 0px 4px 116px 30px rgba(0,0,0,0.25);
+            border-radius: 30px;
+            color: #000;
+            transition: .2s;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        /* 标题样式 */
+        .title h2 {
+            position: absolute;
+            width: 560px;
+            height: 42px;
+            font: 300 32px 'Simonetta';
+            line-height: 40px;
+            text-align: center;
+            letter-spacing: 0.15em;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: .3s;
+        }
+        
+        /* 侧边导航 */
+        .slide {
+            position: relative;
+            left: 30px;
+            top: 50%;
+            width: 30px;
+            height: 60%;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-direction: column;
+        } 
+        
+        .iconfont {
+            font-size: 37px;
+            position: relative;
+        }
+        
+        .box {
+            content: '';
+            width: 4px;
+            height: 100px;
+            background: #000;
+            position: absolute;
+            display: block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* 按钮组件 */
+        .icon-arrow-up .box { top: 4px; }
+        .icon-arrow-down .box { bottom: 4px; }
+        
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-direction: column;
+            width: 100%;
+            height: 70px;
+        }
+        
+        .botton {
+            width: 18px;
+            height: 18px;
+            background: #000;
+            border-radius: 50%;
+            transition: .3s;
+            position: relative;
+        }
+        
+        .one {
+            width: 11px;
+            height: 11px;
+            background: #F5DD28;
+            border: 7px solid #000;
+        }
+        
+        .two span {
+            color: #fff;
+            opacity: 0;
+        }
+        
+        /* 装饰元素 */
+        .line {
+            width: 40px;
+            height: 3px;
+            background: #000;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 25px;
+            border-radius: 10px;
+        }
+        
+        .two .line {
+            background: #fff;
+            opacity: 0;
+        }
+        
+        .botton span {
+            position: absolute;
+            font-size: 26px;
+            top: 50%;
+            transform: translateY(-55%);
+            left: 70px;
+        }
+        
+        /* 主内容区 */
+        .main {
+            position: relative;
+            top: -50px;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            height: 500px;
+        }
+        
+        .main h2 {
+            position: absolute;
+            font: 300 180px 'catstore';
+            letter-spacing: 0.065em;
+            z-index: 100;
+            color: #F5DD2B;
+            left: -150px;
+            top: 150px;
+            display: block;
+            text-shadow: 0 5px 10px #2828286e, 0 -2px 1px #ffffff;
+            transition: .5s;
+        }
+        
+        .circle {
+            box-sizing: border-box;
+            position: absolute;
+            width: 510px;
+            height: 510px;
+            border-radius: 50%;
+            border: 19px solid #060606;
+            box-shadow: 
+                0px 0px 30px 16px rgba(0,0,0,0.25) inset,
+                0px 0px 30px 20px rgba(0,0,0,0.25);
+            transition: .3s;
+        }
+        
+        /* 猫咪元素样式 */
+        .catstore {
+            position: absolute;
+            width: 850px;
+            height: 550px;
+            left: -150px;
+            top: -200px;
+            background: url(./catstore.png) no-repeat center center;
+            background-size: contain; /* 确保图片完整显示 */
+		    transition: .5s;
+		    z-index: 10; /* 确保不被覆盖 */
+        }
+
+        /* 内容样式 */
+        .ss {
+            border-bottom: 5px solid rgb(0, 0, 0);
+            padding-bottom: 8px;
+        }
+        .content {
+            position: absolute;
+            width: 440px;
+            height: 130px;
+            top: 260px;
+            right: 150px;
+            opacity: 0;
+            transition: .5s;
+        }
+        .content h3 {
+            font: 400 62px 'Simonetta';
+            margin-bottom: 35px;
+        }
+        .content span {
+            font: 400 24px 'Simonetta';
+        }
+        
+         footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            padding: 15px 0;
+            text-align: center;
+            font-size: 14px;
+            color: #000;
+            background-color: rgba(245, 221, 43, 0.7);
+            z-index: 100;
+        }

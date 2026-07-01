@@ -1,0 +1,671 @@
+@charset "UTF-8";
+   * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Marker Felt', 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #FFF8F0 0%, #FFE9D6 100%);
+            color: #663300;
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M32,65 C32,69 35,77 25,77 C15,77 20,69 20,65 C20,61 24,58 26,59 C28,60 26,62 28,63 C30,64 32,65 32,65 Z" fill="%23ff996620"/></svg>');
+            background-size: 100px;
+            opacity: 0.3;
+            z-index: -1;
+        }
+        
+        .cat-header {
+            text-align: center;
+            padding: 70px 30px 50px;
+            background: linear-gradient(135deg, #FF9966, #FFAA80);
+            color: white;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .cat-header::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M25,50 Q37,60 50,50 Q63,40 75,50 Q87,60 100,50 Q87,40 75,50 Q63,60 50,50 Q37,40 25,50 Q13,60 0,50 Q13,40 25,50Z" fill="%23ffffff20"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .cat-header h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 2;
+            letter-spacing: 1px;
+        }
+        
+        .cat-header::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 30px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 30"><path d="M0,0 Q20,30 40,0 Q60,30 80,0 Q100,30 100,0 L100,30 L0,30 Z" fill="%23FFE9D6"/></svg>');
+            background-size: cover;
+        }
+        
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            border: 4px dashed #FFAA80;
+            z-index: 1;
+        }
+        
+        .form-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(to right, #FF9966, #FFAA80);
+        }
+        
+        .form-intro {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .form-intro h1 {
+            color: #FF9966;
+            font-size: 32px;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .form-intro h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 5px;
+            background: #FFAA80;
+            border-radius: 5px;
+        }
+        
+        .form-intro p {
+            font-size: 18px;
+            color: #996633;
+            max-width: 600px;
+            margin: 20px auto 0;
+            line-height: 1.7;
+        }
+        
+        .register-form {
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .cat-icon {
+            text-align: center;
+            font-size: 80px;
+            color: #FF9966;
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .cat-icon i {
+            transform: translateY(0);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #996633;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .form-group label i {
+            margin-right: 10px;
+            color: #FF9966;
+            font-size: 20px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 17px;
+            border: 2px solid #FFE9D6;
+            border-radius: 15px;
+            transition: all 0.3s;
+            outline: none;
+            background: #FFF8F0;
+            color: #663300;
+        }
+        
+        .form-control:focus {
+            border-color: #FF9966;
+            box-shadow: 0 0 0 3px rgba(255, 153, 102, 0.2);
+            background: #fff;
+        }
+        
+        .btn-cat {
+            background: linear-gradient(to right, #FF9966, #FFAA80);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 18px;
+            transition: all 0.3s;
+            display: block;
+            margin: 30px auto 0;
+            width: 220px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-cat:hover {
+            background: linear-gradient(to right, #ff8a5c, #FF9D70);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 158, 112, 0.4);
+        }
+        
+        .cat-paw {
+            position: absolute;
+            font-size: 24px;
+            color: rgba(255, 158, 112, 0.6);
+            animation: float-paw 6s linear infinite;
+            z-index: -1;
+        }
+        
+         .error-tip {
+            margin-top: 25px;
+            padding: 15px;
+            background: rgba(128, 0, 0, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid var(--success-color);
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .error-tip i {
+            color:  #d32f2f;
+            font-size: 22px;
+            margin-right: 15px;
+            margin-top: 2px;
+        }
+        
+        .error-tip p {
+            font-size: 18px;
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        @keyframes float-paw {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(200px, -200px) rotate(120deg);
+                opacity: 0;
+            }
+        }
+        
+        .cat-fact {
+            margin: 20px 0;
+            padding: 15px;
+            background: #FFF0E5;
+            border-radius: 15px;
+            border-left: 5px solid #FF9966;
+            font-style: italic;
+            color: #996633;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cat-fact::before {
+            content: '"';
+            position: absolute;
+            font-size: 80px;
+            color: #FFE9D6;
+            top: -20px;
+            left: 10px;
+            font-family: serif;
+        }
+        
+        .cat-features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .cat-feature {
+            width: 140px;
+            text-align: center;
+            background: #FFF0E5;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(255, 153, 102, 0.1);
+        }
+        
+        .cat-feature i {
+            font-size: 30px;
+            color: #FF9966;
+            margin-bottom: 10px;
+        }
+        
+        .feature-title {
+            font-weight: bold;
+            font-size: 14px;
+            color: #996633;
+        }
+        
+        footer {
+            background: #FFE9D6;
+            padding: 20px;
+            text-align: center;
+            color: #996633;
+            margin-top: 40px;
+            border-top: 3px solid #FFAA80;
+        }
+        
+        @media (max-width: 768px) {
+            .form-container {
+                padding: 30px 20px;
+                margin: 0 20px;
+            }
+            
+            .cat-header h1 {
+                font-size: 36px;
+            }
+            
+            .form-intro h1 {
+                font-size: 28px;
+            }
+            
+            .form-control {
+                padding: 12px 15px;
+            }
+            
+            .cat-features {
+                gap: 10px;
+            }
+                 .admin-menu {
+                margin: 0 20px 60px;
+                padding: 30px 20px;
+            }
+            
+            .admin-menu h1 {
+                font-size: 28px;
+            }
+            
+            .action-icon {
+                font-size: 40px;
+                margin-bottom: 15px;
+            }
+            
+            .action-title {
+                font-size: 20px;
+            }
+            
+            .action-description {
+                font-size: 15px;
+                min-height: 75px;
+            }
+            
+            .btn-action {
+                padding: 10px 20px;
+                font-size: 16px;
+            }
+        }
+        
+      
+        .admin-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .action-card {
+            background: var(--light-bg);
+            border-radius: 20px;
+            padding: 30px 25px;
+            text-align: center;
+            width: 100%;
+            max-width: 300px;
+            border: 2px solid var(--accent-color);
+            box-shadow: 0 5px 15px rgba(255, 153, 102, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .action-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255, 153, 102, 0.2);
+            border-color: var(--primary-color);
+        }
+        
+        .action-card::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 50px;
+            height: 50px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            opacity: 0.2;
+        }
+        
+        .action-icon {
+            font-size: 48px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .action-icon::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 4px;
+            background: var(--accent-color);
+            border-radius: 2px;
+        }
+        
+        .action-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 15px;
+        }
+        
+        .action-description {
+            color: #996633;
+            font-size: 16px;
+            margin-bottom: 25px;
+            min-height: 60px;
+        }
+        
+        .btn-action {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 17px;
+            transition: all 0.3s;
+            display: block;
+            width: 100%;
+            max-width: 200px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(255, 153, 102, 0.3);
+        }
+        
+        .btn-action:hover {
+            background: linear-gradient(to right, #ff8a5c, #FF9D70);
+            box-shadow: 0 8px 20px rgba(255, 158, 112, 0.5);
+        }
+        
+        .btn-action i {
+            margin-right: 8px;
+        }
+  
+       /*发票样式*/
+        
+        .invoice-date {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-color);
+            background: var(--accent-color);
+            padding: 8px 20px;
+            border-radius: 50px;
+        }
+        
+        .invoice-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .billing-info {
+            background: var(--accent-color);
+            padding: 20px;
+            border-radius: 16px;
+        }
+        
+        .invoice-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        
+        .invoice-table th {
+            background: var(--accent-color);
+            text-align: left;
+            padding: 15px;
+            font-weight: 600;
+            color: var(--text-color);
+            font-size: 18px;
+        }
+        
+        .invoice-table tr {
+            border-bottom: 2px dashed var(--accent-color);
+        }
+        
+        .invoice-table td {
+            padding: 12px 15px;
+            font-size: 17px;
+        }
+        
+        .invoice-table tr:last-child {
+            border-bottom: 3px solid var(--accent-color);
+        }
+        
+        .invoice-table .total-row {
+            background: rgba(102, 187, 106, 0.1);
+            font-weight: 700;
+            font-size: 20px;
+        }
+        
+        .payment-info {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 3px solid var(--accent-color);
+        }
+        
+        .info-row {
+            display: flex;
+            margin-bottom: 15px;
+            align-items: flex-start;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            min-width: 150px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .info-label i {
+            color: var(--primary-color);
+            margin-right: 8px;
+            font-size: 18px;
+        }
+        
+        .info-content {
+            font-size: 17px;
+            background: rgba(255, 170, 128, 0.1);
+            padding: 8px 15px;
+            border-radius: 8px;
+            flex: 1;
+        }
+        
+        .invoice-actions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-invoice {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(255, 153, 102, 0.3);
+            display: flex;
+            align-items: center;
+            min-width: 280px;
+            justify-content: center;
+        }
+        
+        .btn-back {
+            background: linear-gradient(to right, #7E8E92, #97A8AB);
+        }
+        
+        .btn-invoice:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 158, 112, 0.5);
+        }
+        
+        .btn-invoice i {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+        
+        .cat-mascot {
+            position: absolute;
+            right: 20px;
+            bottom: 20px;
+            font-size: 100px;
+            color: var(--accent-color);
+            z-index: -1;
+            opacity: 0.5;
+            transform: rotate(25deg);
+        }
+        
+        @media (max-width: 768px) {
+            .invoice-container {
+                padding: 25px 20px;
+                margin: 0 20px 40px;
+            }
+            
+            .page-header {
+                padding: 35px 20px 30px;
+            }
+            
+            .page-header h1 {
+                font-size: 28px;
+            }
+            
+            .invoice-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .invoice-header h1 {
+                font-size: 26px;
+            }
+            
+            .invoice-body {
+                grid-template-columns: 1fr;
+            }
+            
+            .invoice-table th, .invoice-table td {
+                padding: 10px;
+                font-size: 16px;
+            }
+            
+            .btn-invoice {
+                padding: 12px 20px;
+                font-size: 16px;
+                min-width: 220px;
+                width: 100%;
+            }
+            
+            .cat-mascot {
+                font-size: 70px;
+                right: 10px;
+                bottom: 10px;
+            }
+        }
+    
+        
+   
+   

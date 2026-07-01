@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app version="3.1" xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee 
+                        http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd">
+
+    <!-- define a context initialization parameter -->
+    <context-param>
+        <param-name>custServEmail</param-name>
+        <param-value>1720613176@qq.com</param-value>
+    </context-param>
+
+
+   <!-- Enable the custom error pages -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/error_404.jsp</location>
+    </error-page>
+    <error-page>
+        <exception-type>java.lang.Throwable</exception-type>
+        <location>/error_java.jsp</location>
+    </error-page>
+
+      
+    
+     <!-- (1) 定义受保护资源 -->
+    <security-constraint>
+        <!-- Restrict access to the URLs in the admin directory -->
+        <web-resource-collection>
+            <web-resource-name>Admin</web-resource-name>
+            <url-pattern>/admin/*</url-pattern>  <!-- 需要登录的URL模式 -->
+        </web-resource-collection>
+
+        <!-- Authorize the service and programmer roles -->
+        <auth-constraint>
+            <role-name>service</role-name>  <!-- 允许的角色 -->
+            <role-name>programmer</role-name> <!-- 允许的角色 -->
+        </auth-constraint>
+      
+    </security-constraint>
+
+
+    <!-- Use form-based authentication to provide access -->
+     <!-- (2) 配置表单登录方式 -->
+    <login-config>
+        <auth-method>FORM</auth-method>
+        <form-login-config>
+            <form-login-page>/login.jsp</form-login-page> <!-- 登录页面 -->
+            <form-error-page>/login_error.jsp</form-error-page> <!-- 错误页面 -->
+        </form-login-config>
+    </login-config>
+    
+    <!-- Define two security roles -->
+    <!-- (3) 声明角色（可选，某些服务器需要） -->
+    <security-role>
+        <description>customer service employees</description>
+        <role-name>service</role-name>
+    </security-role>
+    <security-role>
+        <description>programmers</description>
+        <role-name>programmer</role-name>
+    </security-role>
+    
+    <!-- Use cookies (not URL encoding) for session tracking -->
+    <session-config>
+        <tracking-mode>COOKIE</tracking-mode>
+    </session-config> 
+    
+
+</web-app>

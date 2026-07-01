@@ -1,0 +1,157 @@
+@charset "UTF-8"; /*基础样式*/
+/* /styles/base.css */
+.container {
+    margin: 0 auto;
+    padding: 0 20px;
+}
+        /* 字体定义 */
+        @font-face {
+            font-family: 'catstore';
+            src: url(./font/MedulaOne-Regular.ttf);
+        }
+        
+        @font-face {
+            font-family: 'Simonetta';
+            src: url(./font/Simonetta-Black.ttf);
+        }
+        
+        /* 主体布局 */
+         html {
+            height: 100%;
+           
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e7f1 100%);
+        }
+        
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 0px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+.page-header {
+    text-align: center;
+    padding:70px 30px 50px;
+    background: linear-gradient(135deg, #ff9966, #ff5e62);
+    color: white;
+    margin-bottom: 50px;
+    width: 100vw;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.page-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.page-header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+.box{
+	    background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 35px;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow:  visible;
+}
+ label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a5568;
+            font-size: 0.95rem;
+        }
+        
+        /* 登录表单样式 */
+        .login-form {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 35px;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow:  visible;
+        }
+        
+        .login-form::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #ff9966, #ff5e62);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ff9966;
+        }
+        
+        input[type="text"],input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 14px 14px 14px 45px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+        
+        input[type="text"]:focus,input[type="email"]:focus,
+        input[type="password"]:focus {
+            border-color: #ff9966;
+            box-shadow: 0 0 0 3px rgba(255, 153, 102, 0.2);
+        }
+        
+        input[type="submit"] {
+            background: linear-gradient(to right, #ff9966, #ff5e62);
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(255, 94, 98, 0.3);
+            position: relative;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        
+        input[type="submit"]:hover {
+            background: linear-gradient(to right, #ff8a5c, #ff4e5a);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 94, 98, 0.4);
+        }
+        
+        input[type="submit"]:active {
+            transform: translateY(1px);
+        }
+       

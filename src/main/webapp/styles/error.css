@@ -1,0 +1,364 @@
+@charset "UTF-8";
+        :root {
+            --primary-color: #FF9966;
+            --secondary-color: #FFAA80;
+            --accent-color: #FFE9D6;
+            --text-color: #663300;
+            --light-bg: #FFF8F0;
+            --card-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            --info-color: #4FC3F7;
+            --success-color: #66BB6A;
+            --warning-color: #FFB74D;
+            --error-color: #EF5350;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--light-bg) 0%, #FFE9D6 100%);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 60px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M32,65 C32,69 35,77 25,77 C15,77 20,69 20,65 C20,61 24,58 26,59 C28,60 26,62 28,63 C30,64 32,65 32,65 Z" fill="%23ff996620"/></svg>');
+            background-size: 100px;
+            opacity: 0.3;
+            z-index: -1;
+        }
+        
+        .error-container {
+            max-width: 900px;
+            margin: 80px auto 60px;
+            background: white;
+            border-radius: 25px;
+            box-shadow: var(--card-shadow);
+            padding: 60px 50px;
+            position: relative;
+            overflow: hidden;
+            border: 4px dashed var(--accent-color);
+            z-index: 1;
+            text-align: center;
+        }
+        
+        .error-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(to right, var(--warning-color), #FFA726);
+        }
+        
+        .error-icon {
+            font-size: 140px;
+            color: var(--warning-color);
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+        
+        .error-icon:after {
+            content: '?';
+            position: absolute;
+            top: 35px;
+            right: -5px;
+            font-size: 80px;
+            color: var(--error-color);
+            font-weight: bold;
+            transform: rotate(25deg);
+        }
+        
+        .error-header {
+            margin-bottom: 25px;
+        }
+        
+        .error-header h1 {
+            font-size: 48px;
+            color: var(--text-color);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .error-header h1:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--warning-color);
+            border-radius: 2px;
+        }
+        
+        .error-message {
+        text-align: center;
+            font-size: 22px;
+            color: #555;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        
+        .error-details {
+            background: rgba(255, 183, 77, 0.08);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 40px 0;
+            text-align: left;
+            border-left: 4px solid var(--warning-color);
+        }
+         .error-details1 {
+            background: rgba(239, 83, 80, 0.08);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+            border-left: 4px solid var(--error-color);
+            position: relative;
+        }
+        
+        
+        .error-details h2,.error-details1 h2 {
+            font-size: 24px;
+            color: var(--warning-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .error-details h2 i, .error-details1 h2 i{
+            margin-right: 12px;
+        }
+        
+   
+        .error-details p {
+            font-size: 18px;
+            color: #555;
+            margin: 15px 0;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .error-details p i {
+            color: var(--warning-color);
+            margin-right: 10px;
+            margin-top: 4px;
+        }
+        .error-info {
+            font-family: 'Courier New', monospace;
+            background: rgba(0, 0, 0, 0.03);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #eee;
+            max-height: 400px;
+            overflow-y: auto;
+            line-height: 1.8;
+        }
+        
+        .error-info code {
+            display: block;
+            font-size: 16px;
+            color: #d32f2f;
+            margin-bottom: 15px;
+        }
+        
+        .stack-trace {
+            font-family: 'Courier New', monospace;
+            font-size: 15px;
+            line-height: 1.8;
+            color: #555;
+        }
+        
+        .stack-trace div {
+            margin-bottom: 8px;
+            padding-left: 15px;
+            position: relative;
+        }
+        
+        .stack-trace div:before {
+            content: '›';
+            position: absolute;
+            left: 0;
+            color: var(--error-color);
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-action {
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 18px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .btn-back {
+            background: linear-gradient(to right, var(--info-color), #64B5F6);
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-home {
+            background: linear-gradient(to right, var(--success-color), #81C784);
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-report {
+            background: linear-gradient(to right, var(--warning-color), #FFB74D);
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-action:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+        }
+        
+        .btn-back:hover {
+            background: linear-gradient(to right, #42A5F5, #2196F3);
+        }
+        
+        .btn-home:hover {
+            background: linear-gradient(to right, #66BB6A, #81C784);
+        }
+        
+        .btn-report:hover {
+            background: linear-gradient(to right, #FF9800, #FFB74D);
+        }
+        
+        .btn-action i {
+            margin-right: 12px;
+            font-size: 22px;
+        }
+        .btn-developer {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+        }
+        
+        .btn-developer:hover {
+            background: linear-gradient(to right, #FF8A50, #FF9966);
+        }
+        
+        .lost-man {
+            position: absolute;
+            left: 50px;
+            bottom: 40px;
+            font-size: 120px;
+            color: rgba(239, 83, 80, 0.2);
+            z-index: 0;
+            transform: rotate(15deg);
+        }
+        
+        .cat-mascot {
+            position: absolute;
+            right: 50px;
+            bottom: 40px;
+            font-size: 90px;
+            color: rgba(255, 183, 77, 0.2);
+            z-index: 0;
+            opacity: 0.7;
+            transform: rotate(-15deg);
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @media (max-width: 768px) {
+            .error-container {
+                margin: 40px 20px;
+                padding: 40px 25px;
+            }
+            
+            .error-header ,.error-icon {
+                font-size: 100px;
+            }
+            
+            .error-icon:after {
+                font-size: 50px;
+                top: 25px;
+            }
+            
+            .error-header h1 {
+                font-size: 36px;
+            }
+            
+            .error-message {
+                font-size: 19px;
+            }
+            
+            .error-details, .error-details1 {
+                padding: 20px;
+            }
+            .error-info {
+                padding: 15px;
+                font-size: 14px;
+            }
+            .action-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .action-buttons1 {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+            .btn-action {
+                width: 100%;
+                padding: 14px 20px;
+            }
+            
+            .lost-man, .cat-mascot {
+                font-size: 60px;
+                bottom: 20px;
+            }
+            
+            .lost-man {
+                left: 15px;
+            }
+            
+            .cat-mascot {
+                  right: 20px;
+                bottom: 20px;
+            }
+        }

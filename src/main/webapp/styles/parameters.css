@@ -1,0 +1,275 @@
+        @charset "UTF-8";
+        :root {
+            --primary-color: #FF9966;
+            --secondary-color: #FFAA80;
+            --accent-color: #FFE9D6;
+            --text-color: #663300;
+            --light-bg: #FFF8F0;
+            --card-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            --info-color: #4FC3F7;
+            --success-color: #66BB6A;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--light-bg) 0%, #FFE9D6 100%);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 60px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M32,65 C32,69 35,77 25,77 C15,77 20,69 20,65 C20,61 24,58 26,59 C28,60 26,62 28,63 C30,64 32,65 32,65 Z" fill="%23ff996620"/></svg>');
+            background-size: 100px;
+            opacity: 0.3;
+            z-index: -1;
+        }
+        
+        .page-header {
+            text-align: center;
+            padding: 60px 30px 50px;
+            background: linear-gradient(135deg, var(--info-color), #64B5F6);
+            color: white;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .page-header h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 2;
+            letter-spacing: 1px;
+        }
+        
+        .page-header::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 40px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 40"><path d="M0,0 Q30,50 50,0 Q80,50 100,0 Q130,50 150,0 L150,40 L0,40 Z" fill="%23FFF8F0"/></svg>');
+            background-size: cover;
+            z-index: 2;
+        }
+        
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto 60px;
+            background: white;
+            border-radius: 25px;
+            box-shadow: var(--card-shadow);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            border: 4px dashed var(--accent-color);
+            z-index: 1;
+        }
+        
+        .form-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(to right, var(--info-color), #64B5F6);
+        }
+        
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--accent-color);
+        }
+        
+        .form-header h1 {
+            color: var(--text-color);
+            font-size: 32px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .form-header h1 i {
+            margin-right: 15px;
+            color: var(--info-color);
+            font-size: 36px;
+        }
+        
+        .form-header p {
+            font-size: 18px;
+            color: #555;
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        .parameter-form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .input-group {
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-color);
+            padding-left: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .input-group label i {
+            color: var(--info-color);
+            margin-right: 12px;
+            font-size: 20px;
+            width: 25px;
+        }
+        
+        .date-input {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 15px;
+            border: 2px solid #e1e1e1;
+            font-size: 18px;
+            background: #f9f9f9;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.08);
+        }
+        
+        .date-input:focus {
+            border-color: var(--info-color);
+            background: white;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(79, 195, 247, 0.2), inset 0 1px 3px rgba(0,0,0,0.08);
+        }
+        
+        .submit-btn-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(to right, var(--info-color), #64B5F6);
+            color: white;
+            border: none;
+            padding: 16px 45px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 19px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(79, 195, 247, 0.3);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-submit:hover {
+            background: linear-gradient(to right, #42A5F5, #2196F3);
+            box-shadow: 0 8px 20px rgba(79, 195, 247, 0.4);
+            transform: translateY(-3px);
+        }
+        
+        .btn-submit:active {
+            transform: translateY(1px);
+        }
+        
+        .btn-submit i {
+            margin-right: 12px;
+            font-size: 22px;
+        }
+        
+        .date-example {
+            margin-top: 10px;
+            padding: 12px;
+            background: rgba(255, 170, 128, 0.1);
+            border-radius: 10px;
+            font-size: 16px;
+            color: #555;
+            display: flex;
+            align-items: center;
+        }
+        
+        .date-example i {
+            color: var(--primary-color);
+            margin-right: 10px;
+            font-size: 20px;
+        }
+        
+        .cat-mascot {
+            position: absolute;
+            right: 30px;
+            bottom: 30px;
+            font-size: 90px;
+            color: var(--accent-color);
+            z-index: 0;
+            opacity: 0.7;
+            transform: rotate(-15deg);
+        }
+        
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 40px 20px 30px;
+            }
+            
+            .page-header h1 {
+                font-size: 32px;
+            }
+            
+            .form-container {
+                padding: 30px;
+                margin: 0 20px 50px;
+            }
+            
+            .form-header h1 {
+                font-size: 28px;
+            }
+            
+            .date-input {
+                padding: 14px 16px;
+                font-size: 16px;
+            }
+            
+            .btn-submit {
+                padding: 14px 35px;
+                font-size: 18px;
+                width: 100%;
+            }
+            
+            .cat-mascot {
+                font-size: 70px;
+                right: 15px;
+                bottom: 15px;
+            }
+        }

@@ -1,0 +1,233 @@
+@charset "UTF-8";
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* 导航栏样式 */
+.main-nav {
+    background: #000;
+    width: 100%;
+    padding: 20px 0;
+    position: sticky;
+    z-index: 1000;
+    top:0;
+    margin-bottom: 60px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    color: #fff;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.logo i {
+    color: #FF8080;
+    margin-right: 12px;
+    font-size: 32px;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-menu li {
+    position: relative;
+    margin: 0 18px;
+}
+
+.nav-menu > li > a {
+    color: white;
+    display: block;
+    padding: 15px 20px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.nav-menu > li > a:hover, 
+.nav-menu > li > a.active {
+    color: #FF8080;
+}
+
+.nav-menu > li > a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: #FF8080;
+    transition: width 0.3s;
+}
+
+.nav-menu > li > a:hover::after,
+.nav-menu > li > a.active::after {
+    width: 100%;
+}
+
+/* 下拉菜单 */
+.dropdown-menu {
+    position: absolute;
+    background: #000;
+    width: 200px;
+    padding: 10px 0;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    top: 100%;
+    left: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+    z-index: 999;
+}
+
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu li {
+    display: block;
+    margin: 0;
+    width: 100%;
+}
+
+.dropdown-menu li a {
+    color: white;
+    display: block;
+    padding: 12px 20px;
+    font-size: 16px;
+    transition: all 0.3s;
+    text-align: left;
+}
+
+.dropdown-menu li a:hover {
+    background: #333;
+    color: #FF8080;
+    padding-left: 25px;
+}
+
+.dropdown-menu li a i {
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+}
+
+/* 导航操作按钮 */
+.nav-actions {
+    display: flex;
+    align-items: center;
+}
+
+.cart-icon, .user-icon {
+    position: relative;
+    color: white;
+    font-size: 20px;
+    margin-left: 20px;
+    transition: all 0.3s;
+}
+
+.cart-icon:hover, .user-icon:hover {
+    color: #FF8080;
+}
+
+.cart-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #FF8080;
+    color: white;
+    font-size: 12px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 移动端菜单切换按钮 */
+.mobile-toggle {
+    display: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* 响应式设计 */
+@media (max-width: 992px) {
+    .mobile-toggle {
+        display: block;
+    }
+    
+    .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #000;
+        flex-direction: column;
+        padding: 10px 0;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(20px);
+        transition: all 0.4s ease;
+    }
+    
+    .nav-menu.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+    
+    .nav-menu li {
+        margin: 5px 0;
+        width: 100%;
+    }
+    
+    .nav-menu > li > a {
+        padding: 12px 20px;
+    }
+    
+    .dropdown-menu {
+        position: static;
+        width: 100%;
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        display: none;
+        padding: 0;
+        border-radius: 0;
+    }
+    
+    .dropdown:hover .dropdown-menu {
+        display: block;
+    }
+    
+    .dropdown-menu li a {
+        padding-left: 40px;
+    }
+}
